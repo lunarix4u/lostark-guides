@@ -1,0 +1,10 @@
+discord_name: YUNAME
+discord_url: "#"
+main:
+  - {name: Бельгардин, url: /raids/belgardin/}
+  - {name: Арсенос, url: /raids/arsenos/}
+  - {name: Серка, url: /raids/serka/}
+extreme:
+  - {name: Скоро здесь будет рейд, url: "#"}
+old:
+  - {name: Скоро здесь будет рейд, url: "#"}

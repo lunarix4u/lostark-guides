@@ -1,11 +1,17 @@
 ---
 layout: default
 ---
-<div class="raid" style="--c: {{ page.color | default: '#8b7cf6' }}">
-<nav><details id="toc" open><summary>Содержание</summary><ul></ul></details></nav>
-<article>
+<section class="hero" style="--c: {{ page.color }};{% if page.image %} --img: url('{{ '/media/' | append: page.image | relative_url }}'){% endif %}">
+<div>
+<p class="tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</p>
 <h1>{{ page.title }}</h1>
-<p class="info">{{ page.info }}</p>
-{{ content }}
-</article>
+<p class="subtitle">{{ page.subtitle }}</p>
+<p>{{ page.info }}</p>
+<a class="btn" href="#guide">Читать гайд</a>
+<dl>{% for s in page.stats %}<div><dt>{{ s.value }}</dt><dd>{{ s.label }}</dd></div>{% endfor %}</dl>
+</div>
+</section>
+<div class="raid" id="guide" style="--c: {{ page.color }}">
+<nav><details id="toc" open><summary>Содержание</summary><ul></ul></details></nav>
+<article>{{ content }}</article>
 </div>

@@ -25,3 +25,8 @@ if (matchMedia('(pointer: fine)').matches) {
   });
   document.documentElement.addEventListener('pointerleave', () => glow.style.opacity = 0);
 }
+
+// закрывать выпадающее меню по клику мимо него
+addEventListener('click', e => {
+  document.querySelectorAll('.drop[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+});

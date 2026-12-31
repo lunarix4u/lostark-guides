@@ -4,12 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
-<header class="top"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></header>
+<header class="top">
+<a class="brand" href="{{ '/' | relative_url }}">YUNAME GUIDES</a>
+<nav class="menu">
+{% for m in site.data.menu.main %}<a href="{{ m.url | relative_url }}"{% if page.url == m.url %} class="on"{% endif %}>{{ m.name }}</a>{% endfor %}
+<details class="drop"><summary>Другие рейды ▾</summary><div>
+<b>Экстрим-рейды</b>{% for m in site.data.menu.extreme %}<a href="{{ m.url | relative_url }}">{{ m.name }}</a>{% endfor %}
+<b>Старые рейды</b>{% for m in site.data.menu.old %}<a href="{{ m.url | relative_url }}">{{ m.name }}</a>{% endfor %}
+</div></details>
+<a href="{{ '/links/' | relative_url }}">Полезные ссылки</a>
+</nav>
+<a class="discord" href="{{ site.data.menu.discord_url }}" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/discord.svg" alt="Discord">{{ site.data.menu.discord_name }}</a>
+</header>
 {{ content }}
-<script src="{{ '/assets/script.js' | relative_url }}"></script>
+<script src="{{ '/assets/script.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

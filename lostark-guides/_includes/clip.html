@@ -1,7 +1,0 @@
-{% assign src = '/media/' | append: include.file | relative_url %}
-<figure>
-{% if include.file == nil %}<div class="empty">Здесь будет гифка</div>
-{% elsif include.file contains '.mp4' or include.file contains '.webm' %}<video src="{{ src }}" autoplay loop muted playsinline controls preload="metadata"></video>
-{% else %}<img src="{{ src }}" alt="{{ include.caption }}" loading="lazy">{% endif %}
-{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
-</figure>

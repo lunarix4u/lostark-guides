@@ -13,3 +13,15 @@ if (toc) {
   });
   if (innerWidth <= 860) toc.open = false;
 }
+
+// свечение под курсором (только для мыши)
+if (matchMedia('(pointer: fine)').matches) {
+  const glow = document.createElement('div');
+  glow.className = 'glow';
+  document.body.append(glow);
+  addEventListener('pointermove', e => {
+    glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    glow.style.opacity = 1;
+  });
+  document.documentElement.addEventListener('pointerleave', () => glow.style.opacity = 0);
+}
